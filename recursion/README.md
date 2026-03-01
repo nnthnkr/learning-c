@@ -11,7 +11,7 @@ NOTE: RF means Recursive Function.
 4. ([solution](./solutions/q4.c)) RF to display all _proper divisors_ of a number and display their sum. 
    A proper divisor of `n` is a positive divisor of `n` and is not equal to `n`.
 5. ([solution](./solutions/q5.c)) RF to check whether a number is perfect or not. 
-6. RF to find sum of all even numbers in an array.
+6. ([solution](./solutions/q6.c)) RF to find sum of all even numbers in an array.
 7. RF to find sum of all elements in an array by repeatedly dividing it into two almost equal parts.
 8. RF to reverse the elements of an array.
 9. RF to check whether an array is sorted in non-decreasing order.
