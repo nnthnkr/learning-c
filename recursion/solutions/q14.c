@@ -3,7 +3,7 @@
 
 // quot(a, b) -> a / b
 int quot(int a, int b);
-int quot_helper(int a, int b, int q);
+// int quot_helper(int a, int b, int q);
 
 int main(void) {
     printf("quot(8, 3)   = %d\n", quot(8, 3));
@@ -24,6 +24,7 @@ int main(void) {
     return 0;
 }
 
+/*
 int quot(int a, int b) {
     return quot_helper(a, b, 1);
 }
@@ -34,4 +35,11 @@ int quot_helper(int a, int b, int q) {
     }
 
     return quot_helper(a, b, q + 1);
+}
+*/
+
+// better approach (ai suggested)
+int quot(int a, int b) {
+    if (a < b) { return 0; }
+    return 1 + quot(a - b, b);
 }
