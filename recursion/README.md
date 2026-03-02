@@ -18,7 +18,7 @@ NOTE: RF means Recursive Function.
 10. RF to display positive integers in words. Example: 1234 is displayed as `one two three four`
 11. RF to reverse an non-negative integer.
 12. RF to reverse an integer.
-13. RF to find remainder when a positive integer `a` is divided by another positive integer `b`.
+13. ([solution](./solutions/q13.c)) RF to find remainder when a positive integer `a` is divided by another positive integer `b`.
 14. Same as (13) but find quotient instead of remainder. 
 15. ([solution](./solutions/q15.c)) RF for efficient exponentiation (integer only). [Read](#)
     
