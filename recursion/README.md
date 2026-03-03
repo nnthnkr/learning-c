@@ -14,12 +14,11 @@ NOTE: RF means Recursive Function.
 6. ([solution](./solutions/q6.c)) RF to find sum of all even numbers in an array.
 7. RF to find sum of all elements in an array by repeatedly dividing it into two almost equal parts.
 8. ([solution](./solutions/q8.c)) RF to reverse the elements of an array.
-9. RF to check whether an array is sorted in non-decreasing order.
+9. ([solution](./solutions.q9.c)) RF to check whether an array is sorted in non-decreasing order.
 10. RF to display positive integers in words. Example: 1234 is displayed as `one two three four`
 11. RF to reverse an non-negative integer.
 12. RF to reverse an integer.
 13. ([solution](./solutions/q13.c)) RF to find remainder when a positive integer `a` is divided by another positive integer `b`.
 14. Same as (13) but find quotient instead of remainder. 
-15. ([solution](./solutions/q15.c)) RF for efficient exponentiation (integer only). [Read](#)
-    
+15. ([solution](./solutions/q15.c)) RF for efficient exponentiation (integer only). [Read](#) 
 TODO: More questions.
