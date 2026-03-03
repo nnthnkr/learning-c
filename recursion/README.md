@@ -20,5 +20,18 @@ NOTE: RF means Recursive Function.
 12. RF to reverse an integer.
 13. ([solution](./solutions/q13.c)) RF to find remainder when a positive integer `a` is divided by another positive integer `b`.
 14. Same as (13) but find quotient instead of remainder. 
-15. ([solution](./solutions/q15.c)) RF for efficient exponentiation (integer only). [Read](#) 
+15. ([solution](./solutions/q15.c)) RF for efficient exponentiation (integer only). [Read](#)
+16. RF to find binomial coefficient `C(n, k)`. 
+17. RF to multiply two numbers using [Russian Peasant Method](https://en.wikipedia.org/wiki/Ancient_Egyptian_multiplication).
+
+### RF Questions on Strings (18 - 25)
+18. RF to count number of vowels in string.
+19. RF to replace a character in a string.
+20. RF to reverse a string.
+21. RF to return index of first occurrence of a letter. 
+22. RF to check whether a string is palindrome. 
+23. Make changes in (22) so case differences, spaces, and punctuations are ignored.
+24. RF to convert string of numbers to an integer.
+25. RF to print all possible permutations of a string.
+
 TODO: More questions.
