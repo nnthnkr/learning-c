@@ -25,8 +25,8 @@ NOTE: RF means Recursive Function.
 17. RF to multiply two numbers using [Russian Peasant Method](https://en.wikipedia.org/wiki/Ancient_Egyptian_multiplication).
 
 ### RF Questions on Strings (18 - 25)
-18. RF to count number of vowels in string.
-19. RF to replace a character in a string.
+18. ([solution](./solutions/q18.c)) RF to count number of vowels in string.
+19. ([solution](./solutions/q19.c)) RF to replace a character in a string.
 20. RF to reverse a string.
 21. RF to return index of first occurrence of a letter. 
 22. RF to check whether a string is palindrome. 
