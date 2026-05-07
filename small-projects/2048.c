@@ -168,7 +168,7 @@ void move_left_right(size_t *row, DIRECTION d) {
             row[start] = 0;
             
             score += row[boundary];            
-            if (row[boundary] > score)
+            if (row[boundary] > cur_max_val)
                 cur_max_val = row[boundary];
 
             boundary += step;
