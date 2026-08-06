@@ -1,0 +1,144 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "bst.h"
+
+TNode *create_tnode(int val) {
+    TNode *tn = malloc(sizeof(TNode));
+    // shit is this?
+    if (tn == NULL) {
+        return NULL;
+    }
+    tn->data = val;
+    tn->left = NULL;
+    tn->right = NULL;
+    return tn;
+}
+
+void insert(TNode **root, int val) {
+    if (*root == NULL) {
+        *root = create_tnode(val);
+        return;
+    }
+    while (*root) {
+        if (val > (*root)->data) {
+            root = &(*root)->right;
+        } else if (val < (*root)->data) {
+            root = &(*root)->left;
+        } else {
+            return;
+        }
+    }
+    *root = create_tnode(val);
+}
+
+TNode* search_r(TNode* root, int key) {
+    if (!root || root->data == key) {
+        return root;
+    }
+    if (key > root->data) {
+        return search_r(root->right, key);
+    } else {
+        return search_r(root->left, key);
+    }
+}
+
+TNode* search_i(TNode* root, int key) {
+    while (root) {
+        if (key > root->data) {
+            root = root->right;
+        } else if (key < root->data) {
+            root = root->left;
+        } else {
+            return root;
+        }
+    }
+    return NULL;
+}
+
+// functions to display the tree
+void inorder(TNode *root) {
+    if (root) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);    
+    }
+    return;  
+}
+void preorder(TNode *root) {
+    if (root) {
+        printf("%d ", root->data);
+        inorder(root->left);
+        inorder(root->right);    
+    }
+    return;  
+}
+
+// easy util functions
+int bst_min(TNode *root) {
+    // assuming valid bst with atleast one element
+    while (root->left) root = root->left;
+    return root->data;
+}
+
+int bst_max(TNode *root) {
+    // assuming valid bst with atleast one element
+    while (root->right) root = root->right;
+    return root->data;
+}
+
+int bst_node_count(TNode *root) {
+    if (root == NULL) {
+        return 0;
+    }
+    return 1 + bst_node_count(root->left) + bst_node_count(root->right);
+}
+
+int bst_leaf_count(TNode *root) {
+    if (root == NULL) {
+        return 0;
+    }
+    if (root->left == NULL && root->right == NULL) {
+        return 1;
+    }
+    return bst_leaf_count(root->right) + bst_leaf_count(root->left);
+}
+
+int bst_internal_count(TNode *root) {
+    return bst_node_count(root) - bst_leaf_count(root);
+}
+
+int bst_height(TNode *root) {
+    if (root == NULL) {
+        return 0;
+    }
+
+    int left_subtree = 1 + bst_height(root->left);
+    int right_subtree = 1 + bst_height(root->right);
+    return (left_subtree > right_subtree) ? left_subtree : right_subtree;
+}
+
+void bst_print_leaf(TNode *root) {
+    if (root == NULL) {
+        return;
+    }
+    if (root->left == NULL && root->right == NULL) {
+        printf("%d ", root->data);
+    }
+    // go to left sub-tree
+    bst_print_leaf(root->left);
+    // go to right sub-tree;
+    bst_print_leaf(root->right);
+}
+
+void bst_print_internal(TNode *root) {
+    if (root == NULL) {
+        return;
+    }
+    if (! (root->left == NULL && root->right == NULL)) {
+        printf("%d ", root->data);
+    }
+    // go to left sub-tree
+    bst_print_internal(root->left);
+    // go to right sub-tree;
+    bst_print_internal(root->right);
+}

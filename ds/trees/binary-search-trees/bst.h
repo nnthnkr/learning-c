@@ -1,0 +1,30 @@
+#ifndef BST
+#define BST
+
+typedef struct TNode TNode;
+struct TNode {
+    int data;
+    TNode *left;
+    TNode *right;
+};
+
+TNode *create_tnode(int val);
+void insert(TNode **root, int val);
+TNode* search_r(TNode* root, int key);
+TNode* search_i(TNode* root, int key);
+
+// util functions
+int bst_min(TNode *root);
+int bst_max(TNode *root);
+int bst_node_count(TNode *root);
+int bst_leaf_count(TNode *root);
+int bst_internal_count(TNode *root);
+int bst_height(TNode *root);
+void bst_print_leaf(TNode *root);
+void bst_print_internal(TNode *root);
+
+
+// display
+void inorder(TNode *root);
+void preorder(TNode *root);
+#endif
