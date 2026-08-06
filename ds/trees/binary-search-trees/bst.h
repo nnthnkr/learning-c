@@ -22,7 +22,7 @@ int bst_internal_count(TNode *root);
 int bst_height(TNode *root);
 void bst_print_leaf(TNode *root);
 void bst_print_internal(TNode *root);
-
+int bst_node_level(TNode *root, int value, int level);      // always pass 0 for level
 
 // display
 void inorder(TNode *root);

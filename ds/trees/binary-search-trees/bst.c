@@ -142,3 +142,16 @@ void bst_print_internal(TNode *root) {
     // go to right sub-tree;
     bst_print_internal(root->right);
 }
+
+int bst_node_level(TNode *root, int value, int level) {
+    if (!root) {
+        return -1;        // node not found.
+    }
+    if (value < root->data) {
+        return bst_node_level(root->left, value, level + 1);
+    } else if (value > root->data) {
+        return bst_node_level(root->right, value, level + 1);
+    } else {
+        return level;
+    }
+}

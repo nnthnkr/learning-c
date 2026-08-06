@@ -14,7 +14,7 @@
 [x] Check if the tree is empty.
 [x] Print all leaf nodes.
 [x] Print all internal nodes.
-[ ] Find the depth/level of a given node.
+[x] Find the depth/level of a given node.
 
 [ ] Find the parent of a given node.
 [ ] Find the sibling of a given node.

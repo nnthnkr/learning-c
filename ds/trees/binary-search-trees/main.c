@@ -11,7 +11,7 @@ int main() {
         insert(&root, numbers[i]);
     }
     preorder(root);
-    printf("Min: %d\nMax: %d\n", bst_min(root), bst_max(root));
+    printf("\nMin: %d\nMax: %d\n", bst_min(root), bst_max(root));
 
     printf("Node Count: %d\n", bst_node_count(root));
     printf("Leaf Count: %d\n", bst_leaf_count(root));
@@ -23,5 +23,7 @@ int main() {
     printf("INTERNAL NODES: \n");
     bst_print_internal(root);
     printf("\n");
+
+    printf("NODE(%d) LEVEL: %d\n", 60, bst_node_level(root, 60, 0));
     return 0;
 }
