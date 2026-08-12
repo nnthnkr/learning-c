@@ -155,3 +155,17 @@ int bst_node_level(TNode *root, int value, int level) {
         return level;
     }
 }
+
+TNode* bst_node_parent(TNode *root, int value) {
+    if (!root || 
+        (root->left && root->left->data == value) || 
+        (root->right && root->right->data == value)) {
+        return root;
+    }
+
+    if (root->data > value) {
+        return bst_node_parent(root->left, value);
+    } else {
+        return bst_node_parent(root->right, value);
+    }
+}
