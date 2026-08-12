@@ -16,8 +16,8 @@
 [x] Print all internal nodes.
 [x] Find the depth/level of a given node.
 
-[ ] Find the parent of a given node.
-[ ] Find the sibling of a given node.
+[x] Find the parent of a given node.
+[x] Find the sibling of a given node.
 [ ] Find the inorder successor.
 [ ] Find the inorder predecessor.
 [ ] Find the smallest and largest values in a given subtree.

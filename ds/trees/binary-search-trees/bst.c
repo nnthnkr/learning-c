@@ -169,3 +169,19 @@ TNode* bst_node_parent(TNode *root, int value) {
         return bst_node_parent(root->right, value);
     }
 }
+
+TNode* bst_node_sibling(TNode *root, int value) {
+    if (!root) { return NULL; }
+    if (root->left && root->left->data == value) {
+        return root->right;
+    }
+    if (root->right && root->right->data == value) {
+        return root->left;
+    }
+
+    if (root->data > value) {
+        return bst_node_sibling(root->left, value);
+    } else {
+        return bst_node_sibling(root->right, value);
+    }
+}
