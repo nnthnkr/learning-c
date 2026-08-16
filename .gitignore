@@ -2,3 +2,4 @@
 *.out
 *.exe
 *.swp
+ds/trees/binary-search-trees/main.c
