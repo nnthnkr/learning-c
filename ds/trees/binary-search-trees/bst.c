@@ -264,3 +264,12 @@ TNode* bst_max_in_subtree(TNode *subtree_root) {
     while (subtree_root->right) subtree_root = subtree_root->right;
     return subtree_root; 
 }
+
+void bst_nodes_in_range(TNode *root, int L, int R) {
+    if (!root) return;
+
+    bst_nodes_in_range(root->left, L, R);
+    if (L <= root->data && root->data <= R) printf("%d ", root->data);
+    bst_nodes_in_range(root->right, L, R);
+
+}
