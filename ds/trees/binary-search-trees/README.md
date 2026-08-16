@@ -16,11 +16,11 @@
 [x] Print all internal nodes.
 [x] Find the depth/level of a given node.
 
-[ ] Find the parent of a given node.
-[ ] Find the sibling of a given node.
-[ ] Find the inorder successor.
-[ ] Find the inorder predecessor.
-[ ] Find the smallest and largest values in a given subtree.
+[x] Find the parent of a given node.
+[x] Find the sibling of a given node.
+[x] Find the inorder successor.
+[x] Find the inorder predecessor.
+[x] Find the smallest and largest values in a given subtree.
 [ ] Print all nodes within a given range [L, R].
 [ ] Find the k-th smallest element.
 [ ] Find the k-th largest element.
