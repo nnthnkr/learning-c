@@ -27,6 +27,8 @@ TNode* bst_node_parent(TNode *root, int value);
 TNode* bst_node_sibling(TNode *root, int value);
 TNode* bst_inorder_successor(TNode *root, int value);
 TNode* bst_inorder_predecessor(TNode *root, int value);
+TNode* bst_min_in_subtree(TNode *subtree_root);
+TNode* bst_max_in_subtree(TNode *subtree_root);
 
 // display
 void inorder(TNode *root);

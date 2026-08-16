@@ -252,3 +252,15 @@ TNode* bst_inorder_predecessor(TNode *root, int value) {
     }
     return predecessor;
 }
+
+TNode* bst_min_in_subtree(TNode *subtree_root) {
+    if (!subtree_root) { return NULL; }
+    while (subtree_root->left) subtree_root = subtree_root->left;
+    return subtree_root; 
+}
+
+TNode* bst_max_in_subtree(TNode *subtree_root) {
+    if (!subtree_root) { return NULL; }
+    while (subtree_root->right) subtree_root = subtree_root->right;
+    return subtree_root; 
+}
