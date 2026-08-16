@@ -239,3 +239,16 @@ TNode* bst_inorder_successor(TNode *root, int value) {
         return NULL;
     }
 }
+
+TNode* bst_inorder_predecessor(TNode *root, int value) {
+    TNode *predecessor = NULL;
+    while (root) {
+        if (root->data < value) {
+            predecessor = root;
+            root = root->right;
+        } else {
+            root = root->left;
+        }
+    }
+    return predecessor;
+}
