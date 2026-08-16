@@ -25,6 +25,7 @@ void bst_print_internal(TNode *root);
 int bst_node_level(TNode *root, int value, int level);      // always pass 0 for level
 TNode* bst_node_parent(TNode *root, int value);
 TNode* bst_node_sibling(TNode *root, int value);
+TNode* bst_inorder_successor(TNode *root, int value);
 
 // display
 void inorder(TNode *root);
