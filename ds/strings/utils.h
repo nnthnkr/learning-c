@@ -3,6 +3,11 @@
 
 // decls
 int     STR_length(const char *s);
+int     STR_count_vowels(const char *s);
+int     STR_count_char(const char *s, const char ch);
+int     STR_count_digits(const char *s);
+int     STR_is_alpha(const char *s);
+int     STR_is_numeric(const char *s);
 void    STR_reverse_inplace(char *s);
 void    STR_upper_inplace(char *s);
 char*   STR_search_letter(const char *s, const char c);
@@ -130,5 +135,69 @@ char* STR_find_substring(const char *src, const char *substring) {
     }
     return NULL;
 }
+
+int STR_count_vowels(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t c = 0;
+    while (*s) {
+        switch (*s) {
+            case 'a': case 'A':
+            case 'e': case 'E':
+            case 'o': case 'O':
+            case 'u': case 'U': c++;
+            default: break;
+        }
+        s++;
+    }
+    return c;
+}
+
+int STR_count_char(const char *s, const char ch) {
+    if (s == NULL) {
+        return -1;
+    }
+
+    size_t c = 0;
+    while (*s) {
+        if (*s == ch) c++;
+        s++; 
+    }
+    return c;
+}
+int STR_count_digits(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t c = 0;
+    while (*s) {
+        switch (*s) {
+            case '0': case '1': case '2': case '3': case '4': 
+            case '5': case '6': case '7': case '8': case '9': c++;
+            default: break; 
+        }
+        s++;
+    }
+    return c;
+}
+int STR_is_alpha(const char *s) {
+    // for now there are only two return "types". true or false. basically no extra type to indicate null string. 
+    if (s == NULL) {
+        return 0;
+    }
+    
+    while (('A' <= *s && *s <= 'Z') || ('a' <= *s && *s <= 'z')) s++;
+    return *s == '\0';
+}
+
+int STR_is_numeric(const char *s) {
+    if (s == NULL) {
+        return 0;
+    }
+    while ('0' <= *s && *s <= '9') s++;
+    return *s == '\0';
+}
+
 
 #endif
