@@ -8,6 +8,7 @@ int     STR_count_char(const char *s, const char ch);
 int     STR_count_digits(const char *s);
 int     STR_is_alpha(const char *s);
 int     STR_is_numeric(const char *s);
+int     STR_count_words_naive(const char *s);                           // (naive) word count = 1 + number of space
 void    STR_reverse_inplace(char *s);
 void    STR_upper_inplace(char *s);
 char*   STR_search_letter(const char *s, const char c);
@@ -199,5 +200,13 @@ int STR_is_numeric(const char *s) {
     return *s == '\0';
 }
 
+// naive
+int STR_count_words_naive(const char *s) {
+    // space separated words.
+    if (s == NULL) {
+        return -1;
+    }
+    return 1 + STR_count_char(s, ' ');
+}
 
 #endif
