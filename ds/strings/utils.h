@@ -2,6 +2,8 @@
 #define STR_UTILS
 
 // decls
+char    STR_char_lower(const char ch);
+char    STR_char_upper(const char ch);
 int     STR_length(const char *s);
 int     STR_count_vowels(const char *s);
 int     STR_count_char(const char *s, const char ch);
@@ -21,6 +23,19 @@ char*   STR_find_substring(const char *src, const char *substring);
 int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
 
 // definitions
+char STR_char_lower(const char ch) {
+    if ('A' <= ch && ch <= 'Z') {
+        return 'a' + (ch - 'A');
+    } 
+    return ch;
+}
+char STR_char_upper(const char ch) {
+    if ('a' <= ch && ch <= 'z') {
+        return 'A' + (ch - 'a');
+    }
+    return ch;
+}
+
 int STR_length(const char *s) {
     if (s == NULL) {
         return -1;
@@ -248,6 +263,39 @@ int STR_count_words(const char *s) {
     }
 
     return wc;
+}
+
+int STR_count_substring(const char *src, const char *substring) {
+    if (src == NULL || substring == NULL) {
+        return -1;
+    }
+
+    // if length of substring is greater src, return -2
+    if (STR_length(substring) > STR_length(src)) {              // this here is problematic.
+        return -2;
+    }
+
+    int substring_count = 0;
+
+    // code copied from STR_find_substring
+    const char *tsstr = NULL;               // t just means temporary
+    const char *tsrc = NULL;
+    while (*src) {
+        tsrc = src;
+        tsstr = substring;
+
+        while (*tsstr && *tsrc && STR_char_lower(*tsrc) == STR_char_lower(*tsstr)) {
+            tsstr++;
+            tsrc++;
+        }
+        if (*tsstr == '\0') { 
+            substring_count++;
+            src = tsrc;
+        } else {
+            src++;
+        }
+    }
+    return substring_count;
 }
 
 #endif
