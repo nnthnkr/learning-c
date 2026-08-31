@@ -8,7 +8,9 @@ int     STR_count_char(const char *s, const char ch);
 int     STR_count_digits(const char *s);
 int     STR_is_alpha(const char *s);
 int     STR_is_numeric(const char *s);
+int     STR_is_whitespace(const char ch);
 int     STR_count_words_naive(const char *s);                           // (naive) word count = 1 + number of space
+int     STR_count_words(const char *s);
 void    STR_reverse_inplace(char *s);
 void    STR_upper_inplace(char *s);
 char*   STR_search_letter(const char *s, const char c);
@@ -16,6 +18,7 @@ char*   STR_search_letter_last(const char *s, const char c);      // can probabl
 int     STR_copy(char *dest, const char *src);
 int     STR_compare(const char *s1, const char *s2);
 char*   STR_find_substring(const char *src, const char *substring);
+int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
 
 // definitions
 int STR_length(const char *s) {
@@ -200,6 +203,10 @@ int STR_is_numeric(const char *s) {
     return *s == '\0';
 }
 
+int STR_is_whitespace(const char ch) {
+    return (ch == ' ' || ch == '\n' || ch == '\t');
+}
+
 // naive
 int STR_count_words_naive(const char *s) {
     // space separated words.
@@ -207,6 +214,40 @@ int STR_count_words_naive(const char *s) {
         return -1;
     }
     return 1 + STR_count_char(s, ' ');
+}
+
+// hopefully not naive
+int STR_count_words(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t wc = 0;
+
+    // trim all whitespace characters to the left
+    while (STR_is_whitespace(*s)) s++;
+    
+    /* AWKWARD CODE */
+    // while (*s) {
+    //     if (STR_is_whitespace(*s)) {
+    //         while (STR_is_whitespace(*s)) s++;
+    //         if (*s) wc++;
+    //         continue;
+    //     }
+    //     s++;
+    // }
+
+    // I can count words by detecting the first non-whitespace character of a word and then continuing until I reach a whitespace
+    // then skip all the whitespace characters between the end of this word and the beginning of the next.
+    while (*s) {
+        // after trimming all the left-spaces, we are at the first word of our string.
+        wc++;
+        // skip remaining characters until whitespace is found
+        while (*s && !STR_is_whitespace(*s)) s++;
+        // skip all whitespace
+        while (*s && STR_is_whitespace(*s)) s++;
+    }
+
+    return wc;
 }
 
 #endif
