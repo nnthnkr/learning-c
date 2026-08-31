@@ -2,7 +2,17 @@
 #define STR_UTILS
 
 // decls
+char    STR_char_lower(const char ch);
+char    STR_char_upper(const char ch);
 int     STR_length(const char *s);
+int     STR_count_vowels(const char *s);
+int     STR_count_char(const char *s, const char ch);
+int     STR_count_digits(const char *s);
+int     STR_is_alpha(const char *s);
+int     STR_is_numeric(const char *s);
+int     STR_is_whitespace(const char ch);
+int     STR_count_words_naive(const char *s);                           // (naive) word count = 1 + number of space
+int     STR_count_words(const char *s);
 void    STR_reverse_inplace(char *s);
 void    STR_upper_inplace(char *s);
 char*   STR_search_letter(const char *s, const char c);
@@ -10,8 +20,22 @@ char*   STR_search_letter_last(const char *s, const char c);      // can probabl
 int     STR_copy(char *dest, const char *src);
 int     STR_compare(const char *s1, const char *s2);
 char*   STR_find_substring(const char *src, const char *substring);
+int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
 
 // definitions
+char STR_char_lower(const char ch) {
+    if ('A' <= ch && ch <= 'Z') {
+        return 'a' + (ch - 'A');
+    } 
+    return ch;
+}
+char STR_char_upper(const char ch) {
+    if ('a' <= ch && ch <= 'z') {
+        return 'A' + (ch - 'a');
+    }
+    return ch;
+}
+
 int STR_length(const char *s) {
     if (s == NULL) {
         return -1;
@@ -129,6 +153,149 @@ char* STR_find_substring(const char *src, const char *substring) {
         src++;
     }
     return NULL;
+}
+
+int STR_count_vowels(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t c = 0;
+    while (*s) {
+        switch (*s) {
+            case 'a': case 'A':
+            case 'e': case 'E':
+            case 'o': case 'O':
+            case 'u': case 'U': c++;
+            default: break;
+        }
+        s++;
+    }
+    return c;
+}
+
+int STR_count_char(const char *s, const char ch) {
+    if (s == NULL) {
+        return -1;
+    }
+
+    size_t c = 0;
+    while (*s) {
+        if (*s == ch) c++;
+        s++; 
+    }
+    return c;
+}
+int STR_count_digits(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t c = 0;
+    while (*s) {
+        switch (*s) {
+            case '0': case '1': case '2': case '3': case '4': 
+            case '5': case '6': case '7': case '8': case '9': c++;
+            default: break; 
+        }
+        s++;
+    }
+    return c;
+}
+int STR_is_alpha(const char *s) {
+    // for now there are only two return "types". true or false. basically no extra type to indicate null string. 
+    if (s == NULL) {
+        return 0;
+    }
+    
+    while (('A' <= *s && *s <= 'Z') || ('a' <= *s && *s <= 'z')) s++;
+    return *s == '\0';
+}
+
+int STR_is_numeric(const char *s) {
+    if (s == NULL) {
+        return 0;
+    }
+    while ('0' <= *s && *s <= '9') s++;
+    return *s == '\0';
+}
+
+int STR_is_whitespace(const char ch) {
+    return (ch == ' ' || ch == '\n' || ch == '\t');
+}
+
+// naive
+int STR_count_words_naive(const char *s) {
+    // space separated words.
+    if (s == NULL) {
+        return -1;
+    }
+    return 1 + STR_count_char(s, ' ');
+}
+
+// hopefully not naive
+int STR_count_words(const char *s) {
+    if (s == NULL) {
+        return -1;
+    }
+    size_t wc = 0;
+
+    // trim all whitespace characters to the left
+    while (STR_is_whitespace(*s)) s++;
+    
+    /* AWKWARD CODE */
+    // while (*s) {
+    //     if (STR_is_whitespace(*s)) {
+    //         while (STR_is_whitespace(*s)) s++;
+    //         if (*s) wc++;
+    //         continue;
+    //     }
+    //     s++;
+    // }
+
+    // I can count words by detecting the first non-whitespace character of a word and then continuing until I reach a whitespace
+    // then skip all the whitespace characters between the end of this word and the beginning of the next.
+    while (*s) {
+        // after trimming all the left-spaces, we are at the first word of our string.
+        wc++;
+        // skip remaining characters until whitespace is found
+        while (*s && !STR_is_whitespace(*s)) s++;
+        // skip all whitespace
+        while (*s && STR_is_whitespace(*s)) s++;
+    }
+
+    return wc;
+}
+
+int STR_count_substring(const char *src, const char *substring) {
+    if (src == NULL || substring == NULL) {
+        return -1;
+    }
+
+    // if length of substring is greater src, return -2
+    if (STR_length(substring) > STR_length(src)) {              // this here is problematic.
+        return -2;
+    }
+
+    int substring_count = 0;
+
+    // code copied from STR_find_substring
+    const char *tsstr = NULL;               // t just means temporary
+    const char *tsrc = NULL;
+    while (*src) {
+        tsrc = src;
+        tsstr = substring;
+
+        while (*tsstr && *tsrc && STR_char_lower(*tsrc) == STR_char_lower(*tsstr)) {
+            tsstr++;
+            tsrc++;
+        }
+        if (*tsstr == '\0') { 
+            substring_count++;
+            src = tsrc;
+        } else {
+            src++;
+        }
+    }
+    return substring_count;
 }
 
 #endif
