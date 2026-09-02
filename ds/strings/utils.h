@@ -327,6 +327,20 @@ int STR_count_substring(const char *src, const char *substring) {
     return substring_count;
 }
 
+int STR_starts_with(const char *src, const char *sw_substring) {
+    if (src == NULL || sw_substring == NULL) {
+        return 0;
+    }
 
+    return STR_find_substring(src, sw_substring) == src;
+}
+
+int STR_ends_with(const char *src, const char *ew_substring) {
+    if (src == NULL || ew_substring == NULL) {
+        return 0;
+    }
+    
+    return *(STR_find_substring_last(src, ew_substring) + STR_length(ew_substring)) == '\0';
+}
 
 #endif
