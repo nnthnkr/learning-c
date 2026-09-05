@@ -94,5 +94,14 @@ int main() {
         "in the morning", 
         long_ass_string, 
         STR_count_substring(long_ass_string, "in the morning"));
+
+    // substring last occurrence test
+    printf("==== LAST SUBSTRING test ====\n");
+    const char *substr_last_test = "abracadabra";
+    printf("%s\n", STR_find_substring_last(substr_last_test, "bra"));
+
+    // starts with and ends with test
+    printf("%d\n", STR_starts_with("abracadabra", "abracadabraaaa"));
+    printf("%d\n", STR_ends_with("abracadabra", "bra"));
     return 0;
 }
