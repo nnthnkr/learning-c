@@ -20,7 +20,10 @@ char*   STR_search_letter_last(const char *s, const char c);      // can probabl
 int     STR_copy(char *dest, const char *src);
 int     STR_compare(const char *s1, const char *s2);
 char*   STR_find_substring(const char *src, const char *substring);
+char*   STR_find_substring_last(const char *src, const char *substring);
 int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
+int     STR_starts_with(const char *src, const char *sw_substring);
+int     STR_ends_with(const char *src, const char *ew_substring);
 
 // definitions
 char STR_char_lower(const char ch) {
@@ -154,6 +157,32 @@ char* STR_find_substring(const char *src, const char *substring) {
     }
     return NULL;
 }
+
+char* STR_find_substring_last(const char *src, const char *substring) {
+    if (src == NULL || substring == NULL) {
+        return NULL;
+    }
+
+    char *substr_last = NULL;
+
+    const char *tsstr = NULL;
+    const char *tsrc = NULL;
+    while (*src) {
+        tsrc = src;
+        tsstr = substring;
+
+        while (*tsstr && *tsrc && *tsrc == *tsstr) {
+            tsstr++;
+            tsrc++;
+        }
+        
+        if (*tsstr == '\0') substr_last = src;
+
+        src++;
+    }
+    return substr_last;
+}
+
 
 int STR_count_vowels(const char *s) {
     if (s == NULL) {
@@ -296,6 +325,22 @@ int STR_count_substring(const char *src, const char *substring) {
         }
     }
     return substring_count;
+}
+
+int STR_starts_with(const char *src, const char *sw_substring) {
+    if (src == NULL || sw_substring == NULL) {
+        return 0;
+    }
+
+    return STR_find_substring(src, sw_substring) == src;
+}
+
+int STR_ends_with(const char *src, const char *ew_substring) {
+    if (src == NULL || ew_substring == NULL) {
+        return 0;
+    }
+    
+    return *(STR_find_substring_last(src, ew_substring) + STR_length(ew_substring)) == '\0';
 }
 
 #endif
