@@ -24,6 +24,13 @@ char*   STR_find_substring_last(const char *src, const char *substring);
 int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
 int     STR_starts_with(const char *src, const char *sw_substring);
 int     STR_ends_with(const char *src, const char *ew_substring);
+int     STR_copy_n(char *src, char *dst, size_t n);
+int     STR_append(char *src, char *str);                               // append str to src
+int     STR_append_n(char *src, char *str, size_t n);                   // append at most n chars from str
+char*   STR_duplicate(const char *src);                                 // make a dynamically allocated duplicate of src and return it.
+int     STR_insert_char_at(char **src, char ch, size_t index);             // insert ch at index within src. I am assuming src is always large enough to accomodate.
+int     STR_remove_char_at(char **src, size_t index);
+int     STR_remove_all_char(char **src, char ch);                       // remove all occurrences of ch from src
 
 // definitions
 char STR_char_lower(const char ch) {
