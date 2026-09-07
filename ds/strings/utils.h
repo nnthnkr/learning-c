@@ -25,8 +25,8 @@ int     STR_count_substring(const char *src, const char *substring);    // -1 if
 int     STR_starts_with(const char *src, const char *sw_substring);
 int     STR_ends_with(const char *src, const char *ew_substring);
 int     STR_copy_n(char *src, char *dst, size_t n);
-int     STR_append(char *src, char *str);                               // append str to src
-int     STR_append_n(char *src, char *str, size_t n);                   // append at most n chars from str
+int     STR_append(char *dst, char *str);                               // append str to src
+int     STR_append_n(char *dst, char *str, size_t n);                   // append at most n chars from str
 char*   STR_duplicate(const char *src);                                 // make a dynamically allocated duplicate of src and return it.
 int     STR_insert_char_at(char **src, char ch, size_t index);             // insert ch at index within src. I am assuming src is always large enough to accomodate.
 int     STR_remove_char_at(char **src, size_t index);
@@ -360,6 +360,23 @@ int STR_copy_n(char *src, char *dst, size_t n) {
         src++;
         dst++;
         n--;
+    }
+    *dst = '\0';
+
+    return 0;
+}
+
+int STR_append(char *dst, char *str) {
+    if (dst == NULL || str == NULL) {
+        return -1;
+    }
+
+    // just assume dst has enough space to manage appending str
+    while (*dst) dst++;
+
+    while (*str) {
+        *dst = *str;
+        str++; dst++;
     }
     *dst = '\0';
 
