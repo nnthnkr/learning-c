@@ -399,4 +399,22 @@ int STR_append_n(char *dst, char *str, size_t n) {
     return 0;
 }
 
+char* STR_duplicate(const char *src) {
+    if (src == NULL) {
+        return NULL;
+    }
+
+    size_t n = STR_length(src);
+    char *tmp = (char *) malloc(sizeof(char) * n);          // just assume this doesn't error out. 
+    char *dup = tmp;
+
+    while (*src) {
+        *tmp = *src;
+        src++, tmp++;
+    }
+    *tmp = '\0';
+
+    return dup;
+}
+
 #endif
