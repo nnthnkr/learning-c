@@ -350,4 +350,20 @@ int STR_ends_with(const char *src, const char *ew_substring) {
     return *(STR_find_substring_last(src, ew_substring) + STR_length(ew_substring)) == '\0';
 }
 
+int STR_copy_n(char *src, char *dst, size_t n) {
+    if (src == NULL || dst == NULL) {
+        return 1;
+    }
+
+    while (*src && n) {
+        *dst = *src;
+        src++;
+        dst++;
+        n--;
+    }
+    *dst = '\0';
+
+    return 0;
+}
+
 #endif
