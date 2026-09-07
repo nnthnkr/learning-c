@@ -383,4 +383,20 @@ int STR_append(char *dst, char *str) {
     return 0;
 }
 
+int STR_append_n(char *dst, char *str, size_t n) {
+    if (dst == NULL || str == NULL) {
+        return -1;
+    }
+
+    while (*dst) dst++;
+    while (*str && n) {
+        *dst = *str;
+        dst++; str++; n--;   
+    }
+
+    // some error handling is required.
+
+    return 0;
+}
+
 #endif
