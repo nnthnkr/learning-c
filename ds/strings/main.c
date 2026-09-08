@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "utils.h"
 
 #include <string.h>
@@ -103,5 +104,39 @@ int main() {
     // starts with and ends with test
     printf("%d\n", STR_starts_with("abracadabra", "abracadabraaaa"));
     printf("%d\n", STR_ends_with("abracadabra", "bra"));
+
+    // STR_copy_n test
+    char copy_n_dst[20] = {0};
+    STR_copy_n("copythisstr?", copy_n_dst, 40);
+    printf("Result: %s\n", copy_n_dst);
+    printf("LENGTH: %d\n", STR_length(copy_n_dst));
+
+    // STR_append test
+    char append_dst[20] = "Sayaka";
+    printf("Before appending: %s\n", append_dst);
+    STR_append(append_dst, " is boat");
+    printf("After appending: %s\t(length: %d)\n", append_dst, STR_length(append_dst));
+
+    // STR_append_n test
+    char append_n_dst[32] = "Sayaka";
+    printf("Before appending: %s\n", append_n_dst);
+    STR_append_n(append_n_dst, " is a boat.", 5);
+    printf("After appending: %s\t(length: %d)\n", append_n_dst, STR_length(append_n_dst));
+
+
+    // STR_duplicate test
+    char *duplicate_str_test = STR_duplicate("HELLO THIS IS A CONSTANT STRING!!!");
+    printf("duplicate_str: %s\n", duplicate_str_test);
+    free(duplicate_str_test);
+
+    // STR_insert_at_test
+    char insert_char_at_str[32] = "so this is a string?";
+    printf("BEFORE INSERTING CHAR: %s\t[%d]\n", insert_char_at_str, STR_length(insert_char_at_str));
+    STR_insert_char_at(insert_char_at_str, 'a', 1);
+    STR_insert_char_at(insert_char_at_str, 'p', 2);
+    STR_insert_char_at(insert_char_at_str, 'p', 3);
+    STR_insert_char_at(insert_char_at_str, 'l', 4);
+    STR_insert_char_at(insert_char_at_str, 'e', 5);
+    printf("AFTER INSERTING CHAR : %s\t[%d]\n", insert_char_at_str, STR_length(insert_char_at_str));
     return 0;
 }
