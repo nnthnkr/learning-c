@@ -24,6 +24,13 @@ char*   STR_find_substring_last(const char *src, const char *substring);
 int     STR_count_substring(const char *src, const char *substring);    // -1 if either src or substring is NULL
 int     STR_starts_with(const char *src, const char *sw_substring);
 int     STR_ends_with(const char *src, const char *ew_substring);
+int     STR_copy_n(char *src, char *dst, size_t n);
+int     STR_append(char *dst, char *str);                               // append str to src
+int     STR_append_n(char *dst, char *str, size_t n);                   // append at most n chars from str
+char*   STR_duplicate(const char *src);                                 // make a dynamically allocated duplicate of src and return it.
+int     STR_insert_char_at(char *src, char ch, size_t index);          // insert ch at index within src. I am assuming src is always large enough to accomodate.
+int     STR_remove_char_at(char **src, size_t index);
+int     STR_remove_all_char(char **src, char ch);                       // remove all occurrences of ch from src
 
 // definitions
 char STR_char_lower(const char ch) {
@@ -341,6 +348,88 @@ int STR_ends_with(const char *src, const char *ew_substring) {
     }
     
     return *(STR_find_substring_last(src, ew_substring) + STR_length(ew_substring)) == '\0';
+}
+
+int STR_copy_n(char *src, char *dst, size_t n) {
+    if (src == NULL || dst == NULL) {
+        return 1;
+    }
+
+    while (*src && n) {
+        *dst = *src;
+        src++;
+        dst++;
+        n--;
+    }
+    *dst = '\0';
+
+    return 0;
+}
+
+int STR_append(char *dst, char *str) {
+    if (dst == NULL || str == NULL) {
+        return -1;
+    }
+
+    // just assume dst has enough space to manage appending str
+    while (*dst) dst++;
+
+    while (*str) {
+        *dst = *str;
+        str++; dst++;
+    }
+    *dst = '\0';
+
+    return 0;
+}
+
+int STR_append_n(char *dst, char *str, size_t n) {
+    if (dst == NULL || str == NULL) {
+        return -1;
+    }
+
+    while (*dst) dst++;
+    while (*str && n) {
+        *dst = *str;
+        dst++; str++; n--;   
+    }
+
+    // some error handling is required.
+
+    return 0;
+}
+
+char* STR_duplicate(const char *src) {
+    if (src == NULL) {
+        return NULL;
+    }
+
+    size_t n = STR_length(src);
+    char *tmp = (char *) malloc(sizeof(char) * n);          // just assume this doesn't error out. 
+    char *dup = tmp;
+
+    while (*src) {
+        *tmp = *src;
+        src++, tmp++;
+    }
+    *tmp = '\0';
+
+    return dup;
+}
+
+int STR_insert_char_at(char *src, char ch, size_t index) {
+    if (src == NULL) {
+        return -1;
+    }
+
+    int n = STR_length(src);
+    src[n + 1] = '\0';
+    while (n && n > index) {            // index is 0-based.
+        src[n] = src[n - 1];
+        n--;
+    }
+    src[n] = ch;
+    return 0;
 }
 
 #endif
