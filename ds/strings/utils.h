@@ -28,7 +28,7 @@ int     STR_copy_n(char *src, char *dst, size_t n);
 int     STR_append(char *dst, char *str);                               // append str to src
 int     STR_append_n(char *dst, char *str, size_t n);                   // append at most n chars from str
 char*   STR_duplicate(const char *src);                                 // make a dynamically allocated duplicate of src and return it.
-int     STR_insert_char_at(char **src, char ch, size_t index);             // insert ch at index within src. I am assuming src is always large enough to accomodate.
+int     STR_insert_char_at(char *src, char ch, size_t index);          // insert ch at index within src. I am assuming src is always large enough to accomodate.
 int     STR_remove_char_at(char **src, size_t index);
 int     STR_remove_all_char(char **src, char ch);                       // remove all occurrences of ch from src
 
@@ -415,6 +415,21 @@ char* STR_duplicate(const char *src) {
     *tmp = '\0';
 
     return dup;
+}
+
+int STR_insert_char_at(char *src, char ch, size_t index) {
+    if (src == NULL) {
+        return -1;
+    }
+
+    int n = STR_length(src);
+    src[n + 1] = '\0';
+    while (n && n > index) {            // index is 0-based.
+        src[n] = src[n - 1];
+        n--;
+    }
+    src[n] = ch;
+    return 0;
 }
 
 #endif
